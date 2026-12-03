@@ -1,0 +1,28 @@
+{
+	"include": ["src", "*.ts"],
+	"compilerOptions": {
+		/* Language & environment */
+		"target": "esnext",
+		"lib": ["es2025", "dom"],
+		"jsx": "react-jsx",
+		"types": ["vite/client"],
+		"moduleDetection": "force",
+
+		/* Modules: bundler-owned resolution (module "preserve" implies moduleResolution "bundler") */
+		"module": "preserve",
+		"paths": { "#/*": ["./src/*"] },
+		/* No verbatimModuleSyntax: TanStack Start relies on import elision to keep server code out of client bundles */
+		"erasableSyntaxOnly": true,
+		"allowImportingTsExtensions": true,
+		"noEmit": true,
+
+		/* Type safety */
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"noImplicitOverride": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedSideEffectImports": true,
+
+		"skipLibCheck": true
+	}
+}
