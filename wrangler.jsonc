@@ -1,9 +1,23 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "sv-altbach-website",
+	"main": "./src/worker.ts",
 	"compatibility_date": "2026-12-01",
 	"compatibility_flags": ["nodejs_compat"],
-	"main": "@tanstack/react-start/server-entry",
 	"previews": {},
 	"routes": [{ "pattern": "next.svaltbach.de", "custom_domain": true }],
+	// Provisioned on first deploy when no database_id / bucket exists yet.
+	"d1_databases": [{ "binding": "DB", "database_name": "sv-altbach-website" }],
+	"r2_buckets": [{ "binding": "MEDIA", "bucket_name": "sv-altbach-website-media" }],
+	// Co-editing rooms, one Durable Object per entry being edited
+	"durable_objects": {
+		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+	},
+	"exports": {
+		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+	},
+	// Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
+	// "worker_loaders": [{ "binding": "LOADER" }],
+	// EmDash maintenance (scheduled publishing, cleanup)
+	"triggers": { "crons": ["* * * * *"] },
 }

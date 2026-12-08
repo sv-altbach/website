@@ -4,9 +4,16 @@ node_modules
 # Build output
 dist
 
-# Tooling caches
-.tanstack
+# Tooling caches & generated output
+.astro
 .wrangler
+.emdash/migrations.json
+worker-configuration.d.ts
+
+# Local EmDash data (Node/SQLite dev)
+uploads
+data.db
+data.db-*
 
 # Environment & secrets
 .env

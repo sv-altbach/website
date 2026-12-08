@@ -1,0 +1,205 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "SV Altbach",
+		"description": "Inhaltsmodell der SV Altbach Website",
+		"author": "SV Altbach"
+	},
+	"settings": {
+		"title": "SV Altbach",
+		"tagline": "Sportverein Altbach"
+	},
+	"collections": [
+		{
+			"slug": "posts",
+			"label": "Beiträge",
+			"labelSingular": "Beitrag",
+			"urlPattern": "/posts/{slug}",
+			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Titel",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Beitragsbild",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Inhalt",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Kurzfassung",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Seiten",
+			"labelSingular": "Seite",
+			"urlPattern": "/{slug}",
+			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Titel",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Inhalt",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "category",
+			"label": "Kategorien",
+			"labelSingular": "Kategorie",
+			"hierarchical": true,
+			"collections": ["posts"],
+			"terms": [
+				{
+					"slug": "verein",
+					"label": "Verein"
+				},
+				{
+					"slug": "spielberichte",
+					"label": "Spielberichte"
+				}
+			]
+		},
+		{
+			"name": "tag",
+			"label": "Schlagwörter",
+			"labelSingular": "Schlagwort",
+			"hierarchical": false,
+			"collections": ["posts"],
+			"terms": [
+				{
+					"slug": "jugend",
+					"label": "Jugend"
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Hauptnavigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Start",
+					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "Beiträge",
+					"url": "/posts"
+				},
+				{
+					"type": "custom",
+					"label": "Über uns",
+					"url": "/ueber-uns"
+				}
+			]
+		}
+	],
+	"widgetAreas": [
+		{
+			"name": "sidebar",
+			"label": "Seitenleiste",
+			"description": "Widgets in der Seitenleiste",
+			"widgets": [
+				{
+					"type": "component",
+					"componentId": "core:search",
+					"title": "Suche"
+				},
+				{
+					"type": "component",
+					"componentId": "core:categories",
+					"title": "Kategorien"
+				},
+				{
+					"type": "component",
+					"componentId": "core:recent-posts",
+					"title": "Neueste Beiträge",
+					"props": {
+						"count": 5
+					}
+				}
+			]
+		}
+	],
+	"content": {
+		"pages": [
+			{
+				"id": "ueber-uns",
+				"slug": "ueber-uns",
+				"status": "published",
+				"data": {
+					"title": "Über uns",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Diese Seite wird im Admin-Bereich unter /_emdash/admin bearbeitet.",
+									"_key": "as"
+								}
+							],
+							"_key": "a"
+						}
+					]
+				}
+			}
+		],
+		"posts": [
+			{
+				"id": "post-1",
+				"slug": "willkommen",
+				"status": "published",
+				"data": {
+					"title": "Willkommen",
+					"excerpt": "Der erste Beitrag auf der neuen Website.",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Dies ist ein Beispielbeitrag. Neue Beiträge werden im Admin-Bereich angelegt.",
+									"_key": "as"
+								}
+							],
+							"_key": "a"
+						}
+					]
+				},
+				"taxonomies": {
+					"category": ["verein"]
+				}
+			}
+		]
+	}
+}
