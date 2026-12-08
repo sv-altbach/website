@@ -4,11 +4,17 @@
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-12-01",
 	"compatibility_flags": ["nodejs_compat"],
-	"previews": {},
 	"routes": [{ "pattern": "next.svaltbach.de", "custom_domain": true }],
-	// Provisioned on first deploy when no database_id / bucket exists yet.
-	"d1_databases": [{ "binding": "DB", "database_name": "sv-altbach-website" }],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "sv-altbach-website",
+			"database_id": "6a0fd31a-c5af-4178-9007-d7fabcfeec51",
+		},
+	],
 	"r2_buckets": [{ "binding": "MEDIA", "bucket_name": "sv-altbach-website-media" }],
+	// Astro sessions (the Cloudflare adapter uses this binding)
+	"kv_namespaces": [{ "binding": "SESSION", "id": "98ae57b985a94c018fcc808124f36ba1" }],
 	// Co-editing rooms, one Durable Object per entry being edited
 	"durable_objects": {
 		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
@@ -20,4 +26,23 @@
 	// "worker_loaders": [{ "binding": "LOADER" }],
 	// EmDash maintenance (scheduled publishing, cleanup)
 	"triggers": { "crons": ["* * * * *"] },
+	// PR previews (`wrangler preview`). Previews inherit no bindings, so every binding the
+	// code reads is redeclared here, pointed at preview-only resources so PRs never touch
+	// production content. All previews share these resources.
+	"previews": {
+		"d1_databases": [
+			{
+				"binding": "DB",
+				"database_name": "sv-altbach-website-preview",
+				"database_id": "3533a771-917f-44d0-9580-33660d5e1efe",
+			},
+		],
+		"r2_buckets": [{ "binding": "MEDIA", "bucket_name": "sv-altbach-website-media-preview" }],
+		"kv_namespaces": [{ "binding": "SESSION", "id": "a17bdc03c3704063b1a744ead2749f80" }],
+		// Each preview gets its own Durable Object namespace automatically.
+		"durable_objects": {
+			"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+		},
+		"images": { "binding": "IMAGES" },
+	},
 }

@@ -20,16 +20,16 @@ Use `bun`, not npm/pnpm/yarn. Chain script steps with `bun run --sequential` or 
 
 ## Key files
 
-| File                 | Purpose                                                                      |
-| -------------------- | ---------------------------------------------------------------------------- |
-| `astro.config.ts`    | Astro config: Cloudflare adapter, Tailwind, `emdash()` with D1 + R2          |
-| `wrangler.jsonc`     | Worker name, route, D1/R2/Durable Object bindings, cron                      |
-| `seed/seed.json`     | Content schema (collections, fields, taxonomies, menus, widgets) + settings  |
-| `src/live.config.ts` | EmDash loader registration (boilerplate, don't modify)                       |
-| `src/worker.ts`      | Worker entry re-exporting EmDash's worker and Durable Objects (don't modify) |
-| `src/pages/`         | Astro pages, all server-rendered                                             |
-| `src/styles.css`     | Tailwind entry point                                                         |
-| `emdash-env.d.ts`    | Generated collection types (committed; regenerate, don't hand-edit)          |
+| File                 | Purpose                                                                            |
+| -------------------- | ---------------------------------------------------------------------------------- |
+| `astro.config.ts`    | Astro config: Cloudflare adapter, Tailwind, `emdash()` with D1 + R2                |
+| `wrangler.jsonc`     | Worker name, route, bindings, cron; `previews` points PRs at preview-only D1/R2/KV |
+| `seed/seed.json`     | Content schema (collections, fields, taxonomies, menus, widgets) + settings        |
+| `src/live.config.ts` | EmDash loader registration (boilerplate, don't modify)                             |
+| `src/worker.ts`      | Worker entry re-exporting EmDash's worker and Durable Objects (don't modify)       |
+| `src/pages/`         | Astro pages, all server-rendered                                                   |
+| `src/styles.css`     | Tailwind entry point                                                               |
+| `emdash-env.d.ts`    | Generated collection types (committed; regenerate, don't hand-edit)                |
 
 ## Rules
 
