@@ -4,9 +4,8 @@
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-12-01",
 	"compatibility_flags": ["nodejs_compat"],
-	"routes": [{ "pattern": "next.svaltbach.de", "custom_domain": true }],
-	// Public *.workers.dev URL for each PR preview
-	"preview_urls": true,
+	// PR previews are served at <preview-name>.next.svaltbach.de
+	"routes": [{ "pattern": "next.svaltbach.de", "custom_domain": true, "previews_enabled": true }],
 	"d1_databases": [
 		{
 			"binding": "DB",
