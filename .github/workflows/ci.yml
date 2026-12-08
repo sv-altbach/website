@@ -1,0 +1,49 @@
+name: CI
+
+on:
+    pull_request:
+
+# A new push to the same PR cancels the run still going for the old commit.
+concurrency:
+    group: ci-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+jobs:
+    # One job on purpose: the checks share a single checkout and install instead of
+    # repeating them three times (each job also counts rounded up to a whole minute).
+    verify:
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: 1.4.5
+
+            - uses: actions/cache@v6
+              with:
+                  path: ~/.bun/install/cache
+                  key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+                  restore-keys: bun-${{ runner.os }}-
+
+            - id: install
+              run: bun install --frozen-lockfile
+
+            # The fast checks run first. After the install, each check runs even when an
+            # earlier one failed, so one run reports every problem.
+            - name: Lint
+              run: bun run lint
+
+            - name: Format
+              if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+              run: bun fmt --check
+
+            - name: Typecheck
+              if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+              run: bun check
