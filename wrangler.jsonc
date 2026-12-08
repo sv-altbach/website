@@ -5,6 +5,8 @@
 	"compatibility_date": "2026-12-01",
 	"compatibility_flags": ["nodejs_compat"],
 	"routes": [{ "pattern": "next.svaltbach.de", "custom_domain": true }],
+	// Public *.workers.dev URL for each PR preview
+	"preview_urls": true,
 	"d1_databases": [
 		{
 			"binding": "DB",
