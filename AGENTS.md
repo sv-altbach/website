@@ -16,7 +16,7 @@ bun run skills:update  # Update the EmDash agent skills (skills.sh, pinned in sk
 bunx emdash types      # Regenerate emdash-env.d.ts from a running dev server (also happens on dev start)
 ```
 
-Use `bun`, not npm/pnpm/yarn. Chain script steps with `bun run --sequential` or `--parallel`, not `&&`.
+Use `bun`, not npm/pnpm/yarn. Chain script steps with `bun run --sequential` or `--parallel`, not `&&`. When the last step must receive CLI arguments (like `deploy --dry-run`), put the earlier step in a `pre<name>` script instead, because `--sequential` treats extra arguments as tasks.
 
 ## Key files
 
