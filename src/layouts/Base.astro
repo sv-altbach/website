@@ -80,7 +80,19 @@ const pageCtx = createPublicPageContext({
 						{item.label}
 					</a>
 				))}
-				<LiveSearch placeholder="Suchen …" collections={["posts", "pages"]} />
+				<LiveSearch placeholder="Suchen …" collections={["posts", "pages"]}>
+					<div slot="loading" class="emdash-live-search-loading">
+						Suche läuft …
+					</div>
+					<div slot="no-results" class="emdash-live-search-no-results">
+						Keine Treffer
+					</div>
+					<!-- Same as EmDash's default result, minus the raw collection name -->
+					<a slot="result" class="emdash-live-search-result" href="">
+						<span class="emdash-live-search-result-title"></span>
+						<span class="emdash-live-search-result-snippet"></span>
+					</a>
+				</LiveSearch>
 			</nav>
 		</header>
 

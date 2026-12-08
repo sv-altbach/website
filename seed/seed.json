@@ -129,11 +129,6 @@
 			"widgets": [
 				{
 					"type": "component",
-					"componentId": "core:search",
-					"title": "Suche"
-				},
-				{
-					"type": "component",
 					"componentId": "core:categories",
 					"title": "Kategorien"
 				},
@@ -142,7 +137,8 @@
 					"componentId": "core:recent-posts",
 					"title": "Neueste Beiträge",
 					"props": {
-						"count": 5
+						"count": 5,
+						"showDate": false
 					}
 				}
 			]
