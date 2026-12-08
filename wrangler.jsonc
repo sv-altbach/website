@@ -6,6 +6,10 @@
 	"compatibility_flags": ["nodejs_compat"],
 	// PR previews are served at <preview-name>.next.svaltbach.de
 	"routes": [{ "pattern": "next.svaltbach.de", "custom_domain": true, "previews_enabled": true }],
+	// Cloudflare Access only guards next.svaltbach.de (and its preview subdomains), so keep the
+	// Worker off workers.dev, where the admin and previews would be reachable without a login.
+	"workers_dev": false,
+	"preview_urls": false,
 	"d1_databases": [
 		{
 			"binding": "DB",
