@@ -15,6 +15,7 @@ export default defineConfig({
 		responsiveStyles: true,
 	},
 	integrations: [
+		// Required by EmDash: the admin UI is a React app and won't hydrate without it.
 		react(),
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),

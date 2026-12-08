@@ -13,22 +13,22 @@ Open http://localhost:4321/_emdash/admin and complete the setup wizard. EmDash r
 
 ## Scripts
 
-| Command           | Description                                            |
-| ----------------- | ------------------------------------------------------ |
-| `bun dev`         | Start the dev server                                   |
-| `bun run build`   | Build for production                                   |
-| `bun run preview` | Preview the production build                           |
-| `bun run deploy`  | Build and deploy to Cloudflare Workers                 |
-| `bun check`       | Generate Worker types, then type check (`astro check`) |
-| `bun fmt`         | Format with oxfmt (including `.astro` files)           |
-| `bun run verify`  | Type check, lint, and check formatting (parallel)      |
-| `bun run fix`     | Apply lint fixes, format, then type check              |
+| Command                 | Description                                            |
+| ----------------------- | ------------------------------------------------------ |
+| `bun dev`               | Start the dev server                                   |
+| `bun run build`         | Build for production                                   |
+| `bun run preview`       | Preview the production build                           |
+| `bun run deploy`        | Build and deploy to Cloudflare Workers                 |
+| `bun check`             | Generate Worker types, then type check (`astro check`) |
+| `bun fmt`               | Format with oxfmt (including `.astro` files)           |
+| `bun run verify`        | Type check, lint, and check formatting (parallel)      |
+| `bun run fix`           | Apply lint fixes, format, then type check              |
+| `bun run skills:update` | Update the agent skills installed via skills.sh        |
 
 ## Project Structure
 
-- `src/pages/`: server-rendered Astro pages that query EmDash content.
-- `src/layouts/Base.astro`: the shared layout (menu, search, EmDash head/body hooks).
-- `seed/seed.json`: the content schema (collections, fields, taxonomies, menus) and starter content.
+- `src/pages/`: server-rendered Astro pages.
+- `seed/seed.json`: the content schema (collections, fields, taxonomies, menus) and site settings.
 - `astro.config.ts`: Astro and EmDash configuration.
 - `wrangler.jsonc`: Cloudflare Workers configuration (route, D1, R2, Durable Objects, cron).
 
@@ -44,10 +44,6 @@ bunx wrangler secret put EMDASH_ENCRYPTION_KEY
 ```
 
 See [Deploy to Cloudflare](https://docs.emdashcms.com/deployment/cloudflare/) and [Backups](https://docs.emdashcms.com/guides/backups/).
-
-## AI agents
-
-`AGENTS.md` (and `CLAUDE.md`, which imports it) describes the project for coding agents. EmDash skills live in `.agents/skills/`, and `.mcp.json` registers the EmDash docs MCP server and the local site's MCP server (`/_emdash/api/mcp`).
 
 ## Learn More
 

@@ -9,13 +9,14 @@
 		"dev": "astro dev",
 		"build": "astro build",
 		"preview": "astro preview",
-		"deploy": "astro build && wrangler deploy",
-		"check": "wrangler types && astro check",
+		"deploy": "bun run --sequential build 'wrangler deploy'",
+		"check": "bun run --sequential 'wrangler types' 'astro check'",
 		"lint": "oxlint",
 		"lint:fix": "oxlint --fix",
 		"verify": "bun run --parallel --no-exit-on-error 'bun check' 'oxlint' 'bun fmt --check'",
 		"fix": "bun run --sequential --no-exit-on-error lint:fix 'bun fmt' 'bun check'",
-		"fmt": "oxfmt"
+		"fmt": "oxfmt",
+		"skills:update": "skills update --project --yes"
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "14.4.10",
@@ -32,10 +33,9 @@
 		"@astrojs/check": "^0.9.12",
 		"@astrojs/compiler-rs": "^0.6.0",
 		"@types/node": "^22.20.7",
-		"@types/react": "^19.3.3",
-		"@types/react-dom": "^19.3.0",
 		"oxfmt": "^0.81.0",
 		"oxlint": "^1.96.0",
+		"skills": "1.10.1",
 		"typescript": "^6",
 		"wrangler": "^4.171.0"
 	},
