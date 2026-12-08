@@ -5,5 +5,14 @@ export default defineConfig({
 	useTabs: true,
 	tabWidth: 4,
 	sortPackageJson: true,
-	ignorePatterns: ["src/routeTree.gen.ts"],
+	// Formats .astro files via prettier-plugin-astro (needs @astrojs/compiler-rs).
+	astro: true,
+	ignorePatterns: [
+		// Generated
+		"emdash-env.d.ts",
+		"worker-configuration.d.ts",
+		".astro",
+		// Vendored EmDash agent skills; refresh from the EmDash templates instead of editing.
+		".agents/skills",
+	],
 });

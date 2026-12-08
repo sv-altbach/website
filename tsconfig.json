@@ -1,28 +1,16 @@
 {
-	"include": ["src", "*.ts"],
+	"extends": "astro/tsconfigs/strict",
+	"include": ["src", "*.ts", ".astro/types.d.ts", "emdash-env.d.ts", "worker-configuration.d.ts"],
+	"exclude": ["dist"],
 	"compilerOptions": {
-		/* Language & environment */
-		"target": "esnext",
-		"lib": ["es2025", "dom"],
-		"jsx": "react-jsx",
-		"types": ["vite/client"],
-		"moduleDetection": "force",
-
-		/* Modules: bundler-owned resolution (module "preserve" implies moduleResolution "bundler") */
-		"module": "preserve",
+		"types": ["node"],
 		"paths": { "#/*": ["./src/*"] },
-		/* No verbatimModuleSyntax: TanStack Start relies on import elision to keep server code out of client bundles */
-		"erasableSyntaxOnly": true,
-		"allowImportingTsExtensions": true,
-		"noEmit": true,
 
-		/* Type safety */
-		"strict": true,
+		/* Type safety (beyond Astro's strict preset) */
 		"noUncheckedIndexedAccess": true,
 		"noImplicitOverride": true,
 		"noFallthroughCasesInSwitch": true,
 		"noUncheckedSideEffectImports": true,
-
-		"skipLibCheck": true
+		"erasableSyntaxOnly": true
 	}
 }

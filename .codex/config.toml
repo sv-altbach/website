@@ -1,0 +1,8 @@
+# Project MCP servers for Codex (loaded only when this project is trusted).
+# Keep in sync with .mcp.json, opencode.json and .agents/mcp_config.json.
+
+[mcp_servers.emdash-docs]
+url = "https://docs.emdashcms.com/mcp"
+
+[mcp_servers.emdash-site]
+url = "http://localhost:4321/_emdash/api/mcp"

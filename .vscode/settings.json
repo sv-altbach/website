@@ -1,12 +1,10 @@
 {
 	"editor.defaultFormatter": "oxc.oxc-vscode",
 	"files.readonlyInclude": {
-		"**/routeTree.gen.ts": true
-	},
-	"files.watcherExclude": {
-		"**/routeTree.gen.ts": true
+		"emdash-env.d.ts": true,
+		"worker-configuration.d.ts": true
 	},
 	"search.exclude": {
-		"**/routeTree.gen.ts": true
+		"worker-configuration.d.ts": true
 	}
 }

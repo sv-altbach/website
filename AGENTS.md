@@ -1,14 +1,48 @@
-<!-- intent-skills:start -->
+# SV Altbach website
 
-## Skill Loading
+The SV Altbach club website: [Astro](https://astro.build) with the [EmDash](https://docs.emdashcms.com) CMS, deployed as a Cloudflare Worker (`sv-altbach-website`, served at `next.svaltbach.de`). Content lives in D1 and media in R2, so content is never edited in this repo. The club's editors use the admin UI at `/_emdash/admin`. The repo holds code, the content schema (`seed/seed.json`), and design only.
 
-Use the repository’s installed Intent. If it is unavailable, report the missing dependency instead of downloading a replacement.
-Before editing files for a substantial task:
+The site is intentionally empty for now: one blank page and no collections.
 
-- Run `bunx --no-install --package @tanstack/intent intent list` from the workspace root to see available local skills.
-- If a listed skill matches the task, run `bunx --no-install --package @tanstack/intent intent load <package>#<skill>` before changing files.
-- Use the loaded `SKILL.md` guidance while making the change.
-- Monorepos: when working across packages, run the skill check from the workspace root and prefer the local skill for the package being changed.
-- Multiple matches: prefer the most specific local skill for the package or concern you are changing; load additional skills only when the task spans multiple packages or concerns.
+## Commands
 
-<!-- intent-skills:end -->
+```bash
+bun install
+bun dev                # Astro dev server at http://localhost:4321 (admin at /_emdash/admin)
+bun run verify         # Type check (astro check), oxlint, oxfmt --check, in parallel. Run before committing.
+bun run fix            # oxlint --fix, oxfmt, then type check
+bun run build          # Production build
+bun run skills:update  # Update the EmDash agent skills (skills.sh, pinned in skills-lock.json)
+bunx emdash types      # Regenerate emdash-env.d.ts from a running dev server (also happens on dev start)
+```
+
+Use `bun`, not npm/pnpm/yarn. Chain script steps with `bun run --sequential` or `--parallel`, not `&&`. When the last step must receive CLI arguments (like `deploy --dry-run`), put the earlier step in a `pre<name>` script instead, because `--sequential` treats extra arguments as tasks.
+
+## Key files
+
+| File                 | Purpose                                                                            |
+| -------------------- | ---------------------------------------------------------------------------------- |
+| `astro.config.ts`    | Astro config: Cloudflare adapter, Tailwind, `emdash()` with D1 + R2                |
+| `wrangler.jsonc`     | Worker name, route, bindings, cron; `previews` points PRs at preview-only D1/R2/KV |
+| `seed/seed.json`     | Content schema (collections, fields, taxonomies, menus, widgets) + settings        |
+| `src/live.config.ts` | EmDash loader registration (boilerplate, don't modify)                             |
+| `src/worker.ts`      | Worker entry re-exporting EmDash's worker and Durable Objects (don't modify)       |
+| `src/pages/`         | Astro pages, all server-rendered                                                   |
+| `src/styles.css`     | Tailwind entry point                                                               |
+| `emdash-env.d.ts`    | Generated collection types (committed; regenerate, don't hand-edit)                |
+
+## Rules
+
+- All content pages are server-rendered (`output: "server"`). No `getStaticPaths()` for CMS content.
+- The site is German: `lang="de"`, German UI strings, `de-DE` date formatting.
+- Style with Tailwind utility classes in `.astro` components.
+- React is installed only because EmDash's admin UI needs it. Don't write React components for the site unless asked.
+- Schema changes go into `seed/seed.json` and must stay backwards compatible with content already in production D1.
+- Don't commit `.env`, `.dev.vars`, or anything under `.wrangler/`. `EMDASH_ENCRYPTION_KEY` is a secret (`bunx wrangler secret put EMDASH_ENCRYPTION_KEY`).
+
+## MCP servers
+
+Two servers are registered for each supported agent, in its native project file: `.mcp.json` (Claude Code), `.codex/config.toml` (Codex, trusted projects only), `opencode.json` (OpenCode), and `.agents/mcp_config.json` (Antigravity). Keep the four files in sync.
+
+- **emdash-docs** (`https://docs.emdashcms.com/mcp`): the live EmDash docs. Use it to verify an API, hook, config option, or field type instead of relying on training-data recall.
+- **emdash-site** (`http://localhost:4321/_emdash/api/mcp`): the local site's own MCP server for reading and managing content and schema. It needs `bun dev` running and an admin login (OAuth in the browser on first use). Only point it at production when the user asks.

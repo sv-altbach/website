@@ -1,0 +1,13 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "SV Altbach",
+		"description": "Inhaltsmodell der SV Altbach Website",
+		"author": "SV Altbach"
+	},
+	"settings": {
+		"title": "SV Altbach",
+		"tagline": "Sportverein Altbach"
+	}
+}

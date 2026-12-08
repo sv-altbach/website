@@ -1,0 +1,6 @@
+{
+	"mcpServers": {
+		"emdash-docs": { "serverUrl": "https://docs.emdashcms.com/mcp" },
+		"emdash-site": { "serverUrl": "http://localhost:4321/_emdash/api/mcp" }
+	}
+}
