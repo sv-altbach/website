@@ -1,0 +1,24 @@
+version: 2
+updates:
+    - package-ecosystem: bun
+      directory: /
+      schedule:
+          interval: weekly
+          day: monday
+      # Let brand-new releases settle before proposing them (security updates are not delayed).
+      cooldown:
+          default-days: 3
+      groups:
+          # EmDash packages are released together and must stay on the same version.
+          emdash:
+              patterns:
+                  - emdash
+                  - "@emdash-cms/*"
+          astro:
+              patterns:
+                  - astro
+                  - "@astrojs/*"
+          minor-and-patch:
+              update-types:
+                  - minor
+                  - patch
