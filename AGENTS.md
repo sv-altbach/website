@@ -9,7 +9,7 @@ The site is intentionally empty for now: one blank page and no collections.
 ```bash
 bun install
 bun dev                # Astro dev server at http://localhost:4321 (admin at /_emdash/admin)
-bun run verify         # Type check (astro check), oxlint, oxfmt --check, in parallel. Run before committing.
+bun run verify         # Type check (astro check + svelte-check), oxlint, oxfmt --check, in parallel. Run before committing.
 bun run fix            # oxlint --fix, oxfmt, then type check
 bun run build          # Production build
 bun run skills:update  # Update the EmDash agent skills (skills.sh, pinned in skills-lock.json)

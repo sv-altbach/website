@@ -7,6 +7,8 @@ export default defineConfig({
 	sortPackageJson: true,
 	// Formats .astro files via prettier-plugin-astro (needs @astrojs/compiler-rs).
 	astro: true,
+	// Formats .svelte files via prettier-plugin-svelte (needs svelte).
+	svelte: true,
 	ignorePatterns: [
 		// Generated
 		"emdash-env.d.ts",
