@@ -1,4 +1,5 @@
 ---
+import Counter from "#/components/Counter.svelte";
 import "../styles.css";
 ---
 
@@ -10,6 +11,8 @@ import "../styles.css";
 		<title>SV Altbach</title>
 	</head>
 	<body>
-		<main></main>
+		<main>
+			<Counter client:load />
+		</main>
 	</body>
 </html>
