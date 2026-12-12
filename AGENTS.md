@@ -36,7 +36,7 @@ Use `bun`, not npm/pnpm/yarn. Chain script steps with `bun run --sequential` or 
 - All content pages are server-rendered (`output: "server"`). No `getStaticPaths()` for CMS content.
 - The site is German: `lang="de"`, German UI strings, `de-DE` date formatting.
 - Style with Tailwind utility classes in `.astro` components.
-- React is installed only because EmDash's admin UI needs it. Don't write React components for the site unless asked.
+- React is not a direct dependency: `react` and `react-dom` come in as peers of `emdash`, and `@astrojs/react` stays only because EmDash's admin UI won't hydrate without it. Don't write React components for the site unless asked.
 - Schema changes go into `seed/seed.json` and must stay backwards compatible with content already in production D1.
 - Don't commit `.env`, `.dev.vars`, or anything under `.wrangler/`. `EMDASH_ENCRYPTION_KEY` is a secret (`bunx wrangler secret put EMDASH_ENCRYPTION_KEY`).
 
