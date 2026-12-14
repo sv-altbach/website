@@ -21,7 +21,7 @@
 		"skills:update": "skills update --project --yes"
 	},
 	"dependencies": {
-		"@astrojs/cloudflare": "14.4.10",
+		"@astrojs/cloudflare": "14.4.11",
 		"@astrojs/react": "7.1.10",
 		"@astrojs/svelte": "9.1.7",
 		"@emdash-cms/cloudflare": "1.7.1",
