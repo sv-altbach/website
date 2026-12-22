@@ -1,3 +1,5 @@
+/* Must come first so that Tailwind and our own styles win over UI SDK's layer. */
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss" source(".");
 
 * {

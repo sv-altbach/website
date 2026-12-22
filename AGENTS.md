@@ -12,7 +12,7 @@ bun dev                # Astro dev server at http://localhost:4321 (admin at /_e
 bun run verify         # Type check (astro check, then svelte-check), oxlint, oxfmt --check, in parallel. Run before committing.
 bun run fix            # oxlint --fix, oxfmt, then type check
 bun run build          # Production build
-bun run skills:update  # Update the EmDash agent skills (skills.sh, pinned in skills-lock.json)
+bun run skills:update  # Update the agent skills (EmDash, UI SDK; skills.sh, pinned in skills-lock.json)
 bunx emdash types      # Regenerate emdash-env.d.ts from a running dev server (also happens on dev start)
 ```
 
@@ -36,6 +36,7 @@ Use `bun`, not npm/pnpm/yarn. Chain script steps with `bun run --sequential` or 
 - All content pages are server-rendered (`output: "server"`). No `getStaticPaths()` for CMS content.
 - The site is German: `lang="de"`, German UI strings, `de-DE` date formatting.
 - Style with Tailwind utility classes in `.astro` components.
+- Build interactive UI in Svelte with [UI SDK](https://ui-sdk.dev) (`@ui-sdk/svelte`, headless and unstyled) instead of hand-rolling dialogs, menus, tabs and the like. Follow the `ui-sdk` skill, and read `node_modules/@ui-sdk/svelte/docs/llms.txt` for the docs matching the installed version. Import each component from its own entry (`@ui-sdk/svelte/dialog`) and style it with Tailwind; the default theme (`@ui-sdk/core/web.css`) is deliberately not imported. It is in beta, so `@ui-sdk/svelte` and `@ui-sdk/core` are pinned to the same exact version: bump them together.
 - React is not a direct dependency: `react` and `react-dom` come in as peers of `emdash`, and `@astrojs/react` stays only because EmDash's admin UI won't hydrate without it. Don't write React components for the site unless asked.
 - Schema changes go into `seed/seed.json` and must stay backwards compatible with content already in production D1.
 - Don't commit `.env`, `.dev.vars`, or anything under `.wrangler/`. `EMDASH_ENCRYPTION_KEY` is a secret (`bunx wrangler secret put EMDASH_ENCRYPTION_KEY`).
