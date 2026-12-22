@@ -1,6 +1,6 @@
 # website
 
-The SV Altbach club website, built with [Astro](https://astro.build) and the [EmDash](https://docs.emdashcms.com) CMS, styled with [Tailwind CSS](https://tailwindcss.com/), and deployed to Cloudflare Workers with D1 (content) and R2 (media).
+The SV Altbach club website, built with [Astro](https://astro.build) and the [EmDash](https://docs.emdashcms.com) CMS, styled with [Tailwind CSS](https://tailwindcss.com/), with interactive components in [Svelte](https://svelte.dev) on top of [UI SDK](https://ui-sdk.dev), and deployed to Cloudflare Workers with D1 (content) and R2 (media).
 
 ## Getting Started
 
@@ -49,4 +49,5 @@ See [Deploy to Cloudflare](https://docs.emdashcms.com/deployment/cloudflare/) an
 
 - [EmDash documentation](https://docs.emdashcms.com/)
 - [Astro](https://docs.astro.build/)
+- [UI SDK for Svelte](https://ui-sdk.dev/docs/svelte)
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/)

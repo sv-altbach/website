@@ -21,6 +21,13 @@
 			"source": "emdash-cms/emdash",
 			"sourceType": "github"
 		},
+		"ui-sdk": {
+			"commit": "9992975b6a5aa51f9b3b010c283c82990a57cb6a",
+			"computedHash": "68067a014d29174e27b80de46e3525dae8c5c9930a33d70b1a6aa9b6ddd50abd",
+			"skillPath": "packages/core/skills/ui-sdk/SKILL.md",
+			"source": "vercel-labs/ui",
+			"sourceType": "github"
+		},
 		"upgrading-emdash": {
 			"commit": "9c0a0dcbaebf7c74f541ae811c64e2d6bb6e7962",
 			"computedHash": "62ae8fa45ae91bba0417dd3b3ef2fa1de3927c3ce94412d790ec188bd863e22f",
