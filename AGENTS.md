@@ -28,7 +28,7 @@ Use `bun`, not npm/pnpm/yarn. Chain script steps with `bun run --sequential` or 
 | `src/live.config.ts` | EmDash loader registration (boilerplate, don't modify)                             |
 | `src/worker.ts`      | Worker entry re-exporting EmDash's worker and Durable Objects (don't modify)       |
 | `src/pages/`         | Astro pages, all server-rendered                                                   |
-| `src/styles.css`     | Tailwind entry point                                                               |
+| `src/styles.css`     | Tailwind entry point and the colour tokens from `DESIGN.md`                        |
 | `PRODUCT.md`         | Who the site is for and what it must do; read by the `impeccable` skill            |
 | `DESIGN.md`          | The chosen visual direction and colours; read by the `impeccable` skill            |
 | `emdash-env.d.ts`    | Generated collection types (committed; regenerate, don't hand-edit)                |
@@ -37,8 +37,10 @@ Use `bun`, not npm/pnpm/yarn. Chain script steps with `bun run --sequential` or 
 
 - All content pages are server-rendered (`output: "server"`). No `getStaticPaths()` for CMS content.
 - The site is German: `lang="de"`, German UI strings, `de-DE` date formatting.
-- Style with Tailwind utility classes in `.astro` components.
+- Style with Tailwind utility classes in `.astro` and `.svelte` components. Use the colour tokens from `src/styles.css` (`bg-background`, `text-link`), not raw palette colours or `dark:` overrides.
 - Build interactive UI in Svelte with [UI SDK](https://ui-sdk.dev) (`@ui-sdk/svelte`, headless and unstyled) instead of hand-rolling dialogs, menus, tabs and the like. Follow the `ui-sdk` skill, and read `node_modules/@ui-sdk/svelte/docs/llms.txt` for the docs matching the installed version. Import each component from its own entry (`@ui-sdk/svelte/dialog`) and style it with Tailwind; the default theme (`@ui-sdk/core/web.css`) is deliberately not imported. It is in beta, so `@ui-sdk/svelte` and `@ui-sdk/core` are pinned to the same exact version: bump them together.
+- For interactive components, load both the `ui-sdk` and `impeccable` skills. Impeccable and `DESIGN.md` decide how it looks. UI SDK decides behaviour, markup, ARIA, state attributes and how entry and exit animations hook in (`data-starting-style`, `data-ending-style`). Where they disagree on those, UI SDK wins: when Impeccable suggests a native `<dialog>`, the popover API or a portal, use the matching UI SDK component.
+- Shared styled components follow the shadcn pattern: thin wrappers we own in `src/components/ui/`, built on `@ui-sdk/svelte`. Add one only when a page needs it. Don't install `shadcn-svelte` or `bits-ui`, which would add a second behaviour library, and don't copy shadcn's default look.
 - Use the `impeccable` skill for design work (new pages, redesigns, `critique`, `audit`, `polish`). It follows `PRODUCT.md` and `DESIGN.md`; update those when a design decision changes. Its launcher downloads a checksum-verified binary to `~/.impeccable` on first use. Its named subagents (such as `impeccable-finish-reviewer`) aren't registered here, because the `skills` CLI doesn't install them. When the skill asks for one, start a fresh general-purpose subagent and tell it to read and follow `developer_instructions` in the matching `.agents/skills/impeccable/agents/*.toml` (`impeccable-finish-reviewer` is `impeccable_finish_reviewer.toml`).
 - React is not a direct dependency: `react` and `react-dom` come in as peers of `emdash`, and `@astrojs/react` stays only because EmDash's admin UI won't hydrate without it. Don't write React components for the site unless asked.
 - Schema changes go into `seed/seed.json` and must stay backwards compatible with content already in production D1.

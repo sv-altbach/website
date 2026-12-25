@@ -3,7 +3,7 @@ name: Schachverein Altbach
 description: An editorial club site that takes on Dark Academia colours in dark mode
 ---
 
-<!-- SEED: records the direction chosen before implementation; re-run `/impeccable document` once there's code to capture the actual tokens and components. -->
+<!-- SEED: records the direction chosen before implementation. Only the colour tokens, corners and shadows exist in code so far; re-run `/impeccable document` once there's code to capture the actual tokens and components. -->
 
 # Design System: Schachverein Altbach
 
@@ -19,16 +19,20 @@ Style references: [Editorial](https://trends.daisyui.com/trend/editorial-design/
 
 The direction is decided. The exact values are a starting point and may be tuned during implementation, as long as text keeps WCAG AA contrast.
 
-| Role                  | Light                          | Dark                      |
-| --------------------- | ------------------------------ | ------------------------- |
-| Background            | White `#ffffff`                | Dark walnut `#1e1611`     |
-| Cards, header, footer | White, separated by thin lines | Lighter walnut `#2b2019`  |
-| Text                  | Near-black `#161616`           | Parchment `#ede1c8`       |
-| Secondary text        | Grey `#5c5c5c`                 | Faded parchment `#b8a78a` |
-| Links and accents     | Crest red `#c4232b`            | Brass `#d9b25f`           |
-| Buttons               | Crest red, white text          | Crest red, white text     |
+| Role                               | Token                          | Light                          | Dark                          |
+| ---------------------------------- | ------------------------------ | ------------------------------ | ----------------------------- |
+| Background                         | `background`                   | White `#ffffff`                | Dark walnut `#1e1611`         |
+| Cards, popups, header, footer      | `card`, `popover`              | White, separated by thin lines | Lighter walnut `#2b2019`      |
+| Text                               | `foreground`                   | Near-black `#161616`           | Parchment `#ede1c8`           |
+| Secondary text                     | `muted-foreground`             | Grey `#5c5c5c`                 | Faded parchment `#b8a78a`     |
+| Links and highlights               | `link`, `ring` (focus)         | Crest red `#c4232b`            | Brass `#d9b25f`               |
+| Buttons                            | `primary`                      | Crest red, white text          | Crest red, white text         |
+| Quiet, hover and selected surfaces | `secondary`, `muted`, `accent` | Pale grey `#f4f4f4`            | Raised walnut `#3a2c22`       |
+| Thin lines                         | `border`                       | Light grey `#dcdcdc`           | Walnut line `#4a392d`         |
+| Form field borders                 | `input`                        | Mid grey `#767676`             | Worn wood `#8a7560`           |
+| Errors and destructive actions     | `destructive`                  | Deep red `#a51d24`, white text | Soft red `#f08a80`, dark text |
 
-Define these as named colours in `src/styles.css` so components need no separate dark styling.
+The tokens are defined in `src/styles.css` under shadcn's variable names, each with its light and dark value, so components need no separate dark styling. Use them as Tailwind classes (`bg-card`, `text-muted-foreground`). `primary` is only for fills; coloured text uses `link`, which turns brass in dark mode.
 
 ## Typography
 
@@ -40,11 +44,11 @@ Clear, left-aligned editorial columns with generous white space. The mockup pair
 
 ## Elevation & Depth
 
-Flat. Thin lines and spacing separate content, not shadows.
+Flat. Thin lines and spacing separate content, not shadows. Tailwind's `shadow-*` scale is switched off in `src/styles.css`.
 
 ## Shapes
 
-Square corners on buttons and photos, as in the mockup.
+Square corners on buttons and photos, as in the mockup. Tailwind's `rounded-*` scale is switched off in `src/styles.css`; `rounded-full` remains for shapes that must be round, such as radio buttons.
 
 ## Do's and Don'ts
 

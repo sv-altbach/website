@@ -4,7 +4,7 @@
 
 <button
 	type="button"
-	class="rounded-md bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800"
+	class="bg-primary px-4 py-2 font-medium text-primary-foreground hover:bg-primary/90"
 	onclick={() => count++}
 >
 	{count} Mal geklickt
