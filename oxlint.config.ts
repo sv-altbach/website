@@ -21,6 +21,8 @@ export default defineConfig({
 		".wrangler",
 		"emdash-env.d.ts",
 		"worker-configuration.d.ts",
+		// Vendored agent skills, and the symlinks to them that Claude Code reads.
 		".agents/skills",
+		".claude/skills",
 	],
 });
