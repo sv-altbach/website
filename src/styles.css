@@ -2,6 +2,101 @@
 @import "@ui-sdk/core/layer.css";
 @import "tailwindcss" source(".");
 
+/*
+ * Colours from DESIGN.md under shadcn's variable names, so shadcn-style markup picks them up.
+ * Each token holds its light and dark value; `color-scheme` decides which one applies.
+ * Keep the values in sync with the table in DESIGN.md.
+ */
+:root {
+	color-scheme: light dark;
+
+	--background: light-dark(#ffffff, #1e1611);
+	--foreground: light-dark(#161616, #ede1c8);
+	--card: light-dark(#ffffff, #2b2019);
+	--card-foreground: var(--foreground);
+	--popover: var(--card);
+	--popover-foreground: var(--foreground);
+	--primary: #c4232b;
+	--primary-foreground: #ffffff;
+	--secondary: light-dark(#f4f4f4, #3a2c22);
+	--secondary-foreground: var(--foreground);
+	--muted: var(--secondary);
+	--muted-foreground: light-dark(#5c5c5c, #b8a78a);
+	/* Hover and selected surfaces, as in shadcn. */
+	--accent: var(--secondary);
+	--accent-foreground: var(--foreground);
+	--link: light-dark(#c4232b, #d9b25f);
+	--destructive: light-dark(#a51d24, #f08a80);
+	--destructive-foreground: light-dark(#ffffff, #1e1611);
+	--border: light-dark(#dcdcdc, #4a392d);
+	--input: light-dark(#767676, #8a7560);
+	--ring: var(--link);
+}
+
+/* An explicit choice, set on <html> by UI SDK's createColorScheme. Otherwise the device decides. */
+:root[data-color-scheme="light"] {
+	color-scheme: light;
+}
+
+:root[data-color-scheme="dark"] {
+	color-scheme: dark;
+}
+
+/* Keep `dark:` in step with that choice. Rarely needed, because the tokens already switch. */
+@custom-variant dark {
+	&:where(:root[data-color-scheme="dark"], :root[data-color-scheme="dark"] *) {
+		@slot;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		&:where(
+			:root:not([data-color-scheme="light"], [data-color-scheme="dark"]),
+			:root:not([data-color-scheme="light"], [data-color-scheme="dark"]) *
+		) {
+			@slot;
+		}
+	}
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-link: var(--link);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+}
+
+/* Square and flat: `rounded-md` or `shadow-sm` in copied markup does nothing. `rounded-full` still works. */
+@theme {
+	--radius-*: initial;
+	--shadow-*: initial;
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring;
+	}
+
+	body {
+		@apply bg-background text-foreground;
+	}
+}
+
 * {
 	box-sizing: border-box;
 }
